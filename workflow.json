@@ -1,0 +1,97 @@
+{
+  "name": "Project Firebreak - FINMA Crisis Simulation Platform",
+  "description": "A multi-agent crisis simulation platform for FINMA regulatory training exercises featuring five-phase escalating scenarios",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Exercise Configuration",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "simulation_director",
+      "type": "Agent",
+      "label": "Simulation Director",
+      "nodeCategory": "agent",
+      "agent_id": "699f15d4ccc88fdc86a9f009",
+      "provider_id": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "agent_type": "manager",
+      "managed_agents": [
+        "699f158dffb707ebc4442fd7",
+        "699f158d8330198bb4d923fb",
+        "699f158dd5b1b4a241025946"
+      ]
+    },
+    {
+      "id": "crisis_narrative",
+      "type": "Agent",
+      "label": "Crisis Narrative Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699f158dffb707ebc4442fd7",
+      "provider_id": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.7,
+      "agent_type": "sub-agent",
+      "has_kb": true
+    },
+    {
+      "id": "participant_interaction",
+      "type": "Agent",
+      "label": "Participant Interaction Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699f158d8330198bb4d923fb",
+      "provider_id": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.5,
+      "agent_type": "sub-agent",
+      "has_kb": false
+    },
+    {
+      "id": "compliance_regulation",
+      "type": "Agent",
+      "label": "Compliance & Regulation Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699f158dd5b1b4a241025946",
+      "provider_id": "Anthropic",
+      "model": "claude-3-7-sonnet-latest",
+      "temperature": 0.2,
+      "agent_type": "sub-agent",
+      "has_kb": true
+    },
+    {
+      "id": "performance_evaluation",
+      "type": "Agent",
+      "label": "Performance Evaluation Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699f15b8ccc88fdc86a9f007",
+      "provider_id": "Anthropic",
+      "model": "claude-3-7-sonnet-latest",
+      "temperature": 0.3,
+      "agent_type": "independent",
+      "has_kb": true
+    },
+    {
+      "id": "debrief_report",
+      "type": "Agent",
+      "label": "Debrief & Report Agent",
+      "nodeCategory": "agent",
+      "agent_id": "699f15b8d2bd3731db26bd76",
+      "provider_id": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "agent_type": "independent",
+      "has_kb": true,
+      "file_output": true
+    }
+  ],
+  "edges": [
+    { "source": "input_node", "target": "simulation_director" },
+    { "source": "simulation_director", "target": "crisis_narrative" },
+    { "source": "simulation_director", "target": "participant_interaction" },
+    { "source": "simulation_director", "target": "compliance_regulation" },
+    { "source": "simulation_director", "target": "performance_evaluation" },
+    { "source": "performance_evaluation", "target": "debrief_report" }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "agent_name": "Compliance & Regulation Agent",
+  "agent_id": "699f158dd5b1b4a241025946",
+  "description": "Cross-references participant decisions against FINMA regulatory frameworks, Basel III requirements, Swiss insurance supervision standards, and crisis management protocols defined in the blueprint",
+  "agent_type": "json",
+  "accessor": "result",
+  "has_module_outputs": false,
+  "auto_generated": true,
+  "response_schema": {
+    "compliance_score": "number",
+    "overall_assessment": "string",
+    "regulatory_references": [
+      {
+        "framework": "string",
+        "requirement": "string",
+        "status": "string",
+        "detail": "string"
+      }
+    ],
+    "violations": ["string"],
+    "recommendations": ["string"],
+    "risk_level": "string"
+  },
+  "example_response": {
+    "compliance_score": 75,
+    "overall_assessment": "Decision partially aligns with FINMA crisis management protocols...",
+    "regulatory_references": [
+      {
+        "framework": "FINMA Circular 2017/01",
+        "requirement": "Liquidity monitoring and reporting",
+        "status": "COMPLIANT",
+        "detail": "Appropriate escalation triggered"
+      }
+    ],
+    "violations": ["Delayed reporting to supervisory authority"],
+    "recommendations": ["Immediate FINMA notification required under Art. 29 FINMASA"],
+    "risk_level": "MEDIUM"
+  }
+}

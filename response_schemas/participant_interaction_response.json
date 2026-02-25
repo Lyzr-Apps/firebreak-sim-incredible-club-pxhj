@@ -1,0 +1,27 @@
+{
+  "agent_name": "Participant Interaction Agent",
+  "agent_id": "699f158d8330198bb4d923fb",
+  "description": "Manages real-time chat dialogue with participants, presents crisis injects, collects formal decision submissions at checkpoints, tracks response timestamps, and maintains conversational context throughout each phase",
+  "agent_type": "json",
+  "accessor": "result",
+  "has_module_outputs": false,
+  "auto_generated": true,
+  "response_schema": {
+    "message": "string",
+    "message_type": "string",
+    "requires_decision": "boolean",
+    "decision_prompt": "string",
+    "available_actions": ["string"],
+    "urgency_level": "string",
+    "context_notes": "string"
+  },
+  "example_response": {
+    "message": "URGENT: Alpine Bank's overnight lending rate has spiked 200bps...",
+    "message_type": "crisis_inject",
+    "requires_decision": true,
+    "decision_prompt": "As Bank CEO, what immediate action do you take regarding Alpine Bank exposure?",
+    "available_actions": ["Reduce exposure immediately", "Monitor and wait", "Increase collateral requirements", "Escalate to board"],
+    "urgency_level": "HIGH",
+    "context_notes": "Phase 1 checkpoint approaching"
+  }
+}

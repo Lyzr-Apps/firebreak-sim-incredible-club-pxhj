@@ -1,0 +1,63 @@
+{
+  "agents": {
+    "simulation_director": {
+      "agent_id": "699f15d4ccc88fdc86a9f009",
+      "type": "manager",
+      "name": "Simulation Director",
+      "has_kb": false,
+      "provider_id": "OpenAI",
+      "model": "gpt-4.1",
+      "managed_agents": [
+        "699f158dffb707ebc4442fd7",
+        "699f158d8330198bb4d923fb",
+        "699f158dd5b1b4a241025946"
+      ]
+    },
+    "crisis_narrative": {
+      "agent_id": "699f158dffb707ebc4442fd7",
+      "type": "sub-agent",
+      "name": "Crisis Narrative Agent",
+      "has_kb": true,
+      "provider_id": "OpenAI",
+      "model": "gpt-4.1"
+    },
+    "participant_interaction": {
+      "agent_id": "699f158d8330198bb4d923fb",
+      "type": "sub-agent",
+      "name": "Participant Interaction Agent",
+      "has_kb": false,
+      "provider_id": "OpenAI",
+      "model": "gpt-4.1"
+    },
+    "compliance_regulation": {
+      "agent_id": "699f158dd5b1b4a241025946",
+      "type": "sub-agent",
+      "name": "Compliance & Regulation Agent",
+      "has_kb": true,
+      "provider_id": "Anthropic",
+      "model": "claude-3-7-sonnet-latest"
+    },
+    "performance_evaluation": {
+      "agent_id": "699f15b8ccc88fdc86a9f007",
+      "type": "independent",
+      "name": "Performance Evaluation Agent",
+      "has_kb": true,
+      "provider_id": "Anthropic",
+      "model": "claude-3-7-sonnet-latest"
+    },
+    "debrief_report": {
+      "agent_id": "699f15b8d2bd3731db26bd76",
+      "type": "independent",
+      "name": "Debrief & Report Agent",
+      "has_kb": true,
+      "file_output": true,
+      "provider_id": "OpenAI",
+      "model": "gpt-4.1"
+    }
+  },
+  "knowledge_base": {
+    "rag_id": "699f14a9c9ac7bb71c09e552",
+    "rag_name": "firebreakblueprintkbi3qs",
+    "name": "Firebreak Blueprint KB"
+  }
+}

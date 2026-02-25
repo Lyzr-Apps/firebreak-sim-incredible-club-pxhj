@@ -1,0 +1,55 @@
+{
+  "agent_name": "Crisis Narrative Agent",
+  "agent_id": "699f158dffb707ebc4442fd7",
+  "description": "Generates realistic, escalating crisis scenario content for each phase — bank failure news, market data deterioration, regulatory alerts, counterparty exposures — maintaining narrative coherence across the five-phase arc",
+  "agent_type": "json",
+  "accessor": "result",
+  "has_module_outputs": false,
+  "auto_generated": true,
+  "response_schema": {
+    "phase_number": "number",
+    "phase_name": "string",
+    "injects": [
+      {
+        "type": "string",
+        "title": "string",
+        "content": "string",
+        "severity": "string",
+        "timestamp": "string",
+        "source": "string"
+      }
+    ],
+    "narrative_context": "string",
+    "escalation_triggers": ["string"],
+    "key_data_points": [
+      {
+        "metric": "string",
+        "value": "string",
+        "trend": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "phase_number": 1,
+    "phase_name": "Alpine Bank Liquidity Crisis",
+    "injects": [
+      {
+        "type": "NEWS",
+        "title": "Alpine Bank Reports Unexpected Liquidity Shortfall",
+        "content": "Alpine Bank has reported a significant shortfall in its liquidity coverage ratio...",
+        "severity": "HIGH",
+        "timestamp": "09:15 CET",
+        "source": "Swiss Financial Times"
+      }
+    ],
+    "narrative_context": "The initial signs of stress are emerging...",
+    "escalation_triggers": ["LCR below 100%", "Interbank lending freeze"],
+    "key_data_points": [
+      {
+        "metric": "Liquidity Coverage Ratio",
+        "value": "87%",
+        "trend": "declining"
+      }
+    ]
+  }
+}

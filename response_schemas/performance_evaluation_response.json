@@ -1,0 +1,65 @@
+{
+  "agent_name": "Performance Evaluation Agent",
+  "agent_id": "699f15b8ccc88fdc86a9f007",
+  "description": "Analyzes completed phase transcripts and formal submissions — scores decision quality, response timeliness, regulatory compliance, and risk identification",
+  "agent_type": "json",
+  "accessor": "result",
+  "has_module_outputs": false,
+  "auto_generated": true,
+  "response_schema": {
+    "phase_evaluated": "number",
+    "phase_name": "string",
+    "overall_score": "number",
+    "decision_quality": {
+      "score": "number",
+      "justification": "string",
+      "key_decisions": ["string"]
+    },
+    "response_timeliness": {
+      "score": "number",
+      "justification": "string",
+      "average_response_time": "string"
+    },
+    "regulatory_compliance": {
+      "score": "number",
+      "justification": "string",
+      "frameworks_referenced": ["string"]
+    },
+    "risk_identification": {
+      "score": "number",
+      "justification": "string",
+      "risks_detected": ["string"],
+      "risks_missed": ["string"]
+    },
+    "critical_misses": ["string"],
+    "improvement_recommendations": ["string"]
+  },
+  "example_response": {
+    "phase_evaluated": 1,
+    "phase_name": "Alpine Bank Liquidity Crisis",
+    "overall_score": 72,
+    "decision_quality": {
+      "score": 75,
+      "justification": "Appropriate initial response but delayed escalation...",
+      "key_decisions": ["Reduced Alpine Bank exposure by 30%"]
+    },
+    "response_timeliness": {
+      "score": 65,
+      "justification": "Decision submitted 3 minutes after deadline...",
+      "average_response_time": "4.2 minutes"
+    },
+    "regulatory_compliance": {
+      "score": 80,
+      "justification": "Strong alignment with FINMA protocols...",
+      "frameworks_referenced": ["FINMA Circular 2017/01", "Basel III LCR"]
+    },
+    "risk_identification": {
+      "score": 68,
+      "justification": "Identified primary risk but missed contagion pathway...",
+      "risks_detected": ["Alpine Bank liquidity risk"],
+      "risks_missed": ["Interbank exposure chain"]
+    },
+    "critical_misses": ["Failed to identify counterparty exposure to Insurance Group B"],
+    "improvement_recommendations": ["Review contagion analysis frameworks"]
+  }
+}

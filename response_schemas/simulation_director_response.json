@@ -1,0 +1,46 @@
+{
+  "agent_name": "Simulation Director",
+  "agent_id": "699f15d4ccc88fdc86a9f009",
+  "description": "Coordinates the crisis simulation lifecycle \u2014 routes phase transitions, orchestrates inject delivery, manages participant interactions, and aggregates sub-agent outputs into cohesive phase progression",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "current_phase": "number",
+    "phase_name": "string",
+    "phase_status": "string",
+    "narrative_summary": "string",
+    "injects": [
+      {
+        "type": "string",
+        "title": "string",
+        "content": "string",
+        "severity": "string",
+        "timestamp": "string"
+      }
+    ],
+    "participant_guidance": "string",
+    "compliance_highlights": "string",
+    "phase_transition_narrative": "string",
+    "decisions_impact_summary": "string"
+  },
+  "example_response": {
+    "current_phase": 0,
+    "phase_name": "sample string",
+    "phase_status": "sample string",
+    "narrative_summary": "sample string",
+    "injects": [
+      {
+        "type": "sample string",
+        "title": "sample string",
+        "content": "sample string",
+        "severity": "sample string",
+        "timestamp": "sample string"
+      }
+    ],
+    "participant_guidance": "sample string",
+    "compliance_highlights": "sample string",
+    "phase_transition_narrative": "sample string",
+    "decisions_impact_summary": "sample string"
+  }
+}

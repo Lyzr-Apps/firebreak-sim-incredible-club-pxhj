@@ -1,0 +1,79 @@
+{
+  "agent_name": "Debrief & Report Agent",
+  "agent_id": "699f15b8d2bd3731db26bd76",
+  "description": "Compiles comprehensive post-exercise performance reports — aggregates phase-by-phase scores, identifies decision patterns, highlights critical misses, benchmarks against optimal responses, and generates personalized learning recommendations",
+  "agent_type": "json",
+  "accessor": "result",
+  "has_module_outputs": true,
+  "auto_generated": true,
+  "response_schema": {
+    "report_title": "string",
+    "exercise_name": "string",
+    "executive_summary": "string",
+    "overall_score": "number",
+    "phase_scores": [
+      {
+        "phase": "number",
+        "name": "string",
+        "overall": "number",
+        "decision_quality": "number",
+        "timeliness": "number",
+        "compliance": "number",
+        "risk_identification": "number"
+      }
+    ],
+    "decision_patterns": [
+      {
+        "pattern": "string",
+        "frequency": "string",
+        "impact": "string"
+      }
+    ],
+    "critical_misses": ["string"],
+    "strengths": ["string"],
+    "improvement_areas": ["string"],
+    "learning_recommendations": [
+      {
+        "area": "string",
+        "recommendation": "string",
+        "priority": "string"
+      }
+    ],
+    "benchmark_comparison": "string"
+  },
+  "example_response": {
+    "report_title": "Project Firebreak - Exercise Debrief Report",
+    "exercise_name": "Crisis Simulation Alpha",
+    "executive_summary": "Participant demonstrated strong regulatory awareness but needs improvement in risk identification...",
+    "overall_score": 74,
+    "phase_scores": [
+      {
+        "phase": 1,
+        "name": "Alpine Bank Liquidity Crisis",
+        "overall": 72,
+        "decision_quality": 75,
+        "timeliness": 65,
+        "compliance": 80,
+        "risk_identification": 68
+      }
+    ],
+    "decision_patterns": [
+      {
+        "pattern": "Conservative initial response",
+        "frequency": "3 of 5 phases",
+        "impact": "MODERATE - delayed but measured approach"
+      }
+    ],
+    "critical_misses": ["Cross-sector contagion pathway"],
+    "strengths": ["Regulatory framework knowledge", "Structured decision rationale"],
+    "improvement_areas": ["Contagion analysis", "Response speed under pressure"],
+    "learning_recommendations": [
+      {
+        "area": "Risk Identification",
+        "recommendation": "Complete contagion analysis module",
+        "priority": "HIGH"
+      }
+    ],
+    "benchmark_comparison": "Performance at 74% aligns with intermediate-level participants..."
+  }
+}
